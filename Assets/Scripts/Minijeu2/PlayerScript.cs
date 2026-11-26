@@ -5,14 +5,17 @@ using UnityEngine.UI;
 public class PlayerScript : MonoBehaviour
 {
     Rigidbody2D rigidBody;
-    public float speed = 5f;
     public GameObject projectile;
     Transform position;
+    public Image ammunitionbar;
 
+    public float speed = 5f;
+    public float fireRate;
     public float ammunition;
     public float reloading;
-    public float maxammo;
-    public Image ammunitionbar;
+    public float maxAmmo;
+
+    float nextFireTime;
 
     void Start()
     {
@@ -20,9 +23,9 @@ public class PlayerScript : MonoBehaviour
         position = GetComponent<Transform>();
     }
 
-    void FixedUpdate()
+    void Update()
     {
-        if (ammunition < maxammo)
+        if (ammunition < maxAmmo)
         {
             ammunition += reloading * Time.deltaTime;
         }
@@ -42,12 +45,13 @@ public class PlayerScript : MonoBehaviour
 
         rigidBody.linearVelocity = moveInput.normalized * speed;
 
-        if (Input.GetKeyDown(KeyCode.Space) && ammunition > 1f)
+        if (Keyboard.current.spaceKey.isPressed && ammunition > 1f && Time.time >= nextFireTime)
         {
-            Instantiate (projectile, position);
+            Instantiate(projectile, transform.position, Quaternion.identity);
             ammunition -= 1f;
+            nextFireTime = Time.time + fireRate;
         }
 
-        ammunitionbar.fillAmount = ammunition / maxammo;
+        ammunitionbar.fillAmount = ammunition / maxAmmo;
     }
 }
