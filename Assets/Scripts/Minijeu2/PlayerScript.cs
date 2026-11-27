@@ -7,7 +7,7 @@ public class PlayerScript : MonoBehaviour
     Rigidbody2D rigidBody;
     public GameObject projectile;
     Transform position;
-    public Image ammunitionbar;
+    public Image ammunitionBar;
 
     public float speed = 5f;
     public float fireRate;
@@ -52,6 +52,6 @@ public class PlayerScript : MonoBehaviour
             nextFireTime = Time.time + fireRate;
         }
 
-        ammunitionbar.fillAmount = ammunition / maxAmmo;
+        ammunitionBar.fillAmount = ammunition / maxAmmo;
     }
 }
