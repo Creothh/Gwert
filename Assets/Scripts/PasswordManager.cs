@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PasswordManager : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class PasswordManager : MonoBehaviour
 
     [SerializeField] GameObject passwordScreen;
 
+    [SerializeField] GameObject loadingScreen;
+    [SerializeField] float loadingDuration;
+
     // variables 
 
     string correctPassword = "Hilda"; // defini comme case sensitive mais à voir
@@ -22,7 +26,7 @@ public class PasswordManager : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.enterKey.wasPressedThisFrame)
+        if (Keyboard.current.enterKey.wasPressedThisFrame && passwordScreen.activeSelf)
         {
             CheckPassword();
         }
@@ -35,11 +39,9 @@ public class PasswordManager : MonoBehaviour
         {
 
             Debug.Log("Correct Password"); // juste pendant qu'on fait les tests évidemment
-            descriptionText.text = "Bienvenue";
-            descriptionText.color = Color.green;
             passwordTooltip.SetActive(false);
-            passwordScreen.SetActive(false);
             currentErrorAmount = 0;
+            StartCoroutine(Loading());
         }
         else
         {
@@ -75,5 +77,14 @@ public class PasswordManager : MonoBehaviour
     }
 
     // Missing : la transition entre le passwordScreen et le loadingScreen (if any)
+
+    IEnumerator Loading()
+    {
+        passwordScreen.SetActive(false);
+        loadingScreen.SetActive(true);
+        yield return new WaitForSeconds(loadingDuration);
+        loadingScreen.SetActive(false);
+        
+    }
 
 }

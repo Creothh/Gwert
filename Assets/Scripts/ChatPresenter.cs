@@ -12,6 +12,9 @@ public class ChatPresenter : DialoguePresenterBase
     [SerializeField] Color enfantColor = Color.blue;
     [SerializeField] ScrollRect chatScroll;
 
+    //[SerializeField] DialogueCommands dialogueCommands;
+
+
     bool justChose = false;
 
     [SerializeField] int answerDelay; 

@@ -46,8 +46,16 @@ title: B_Choix
 title: B1_Reboot
 ---
 Narrateur: Certes, la curiosité est un vilain défaut, mais quand même... ça ne t'intrigue même pas un peu ?
-//<<game_over>>
-<<stop>>
+<<game_over>>
+-> Je vais redémarrer le logiciel, c'est bizarre... <<if $b2_fait == false>> #pensee
+    <<jump B2_Redemarrer>>
+-> Euh... Y a quelqu'un ?
+    Hilda: Euh... Y a quelqu'un?
+    <<jump B3_Quelquun>>
+-> S'appliquer et faire un dessin d'une jeune fille et de sa maman qui se prennent dans les bras
+    <<wait 2>>
+    <<affiche_dessin mom_daughter_drawing>>
+    <<jump B4_Dessiner>>
 ===
 
 title: B2_Redemarrer
@@ -65,6 +73,7 @@ Hilda: Même après manipulation, le dessin est encore là... #pensee
 title: B3_Quelquun
 ---
 Enfant: maman ? je ses que je doi pa etre sur lordinateur je sui desole :((( me gronde pa
+-> Quoi ? Mais ? Qui es-tu ? 
 Hilda: Quoi ? Mais ? Qui es-tu ?
 Enfant: a ces pa maman ? bon ba alor sa va. ces rigolo ya jamai personne qui repon quen je fai des dessin
 <<jump Tu_veux_etre_ami>>
@@ -86,6 +95,7 @@ Enfant: ooaaaaa ces tro booooo
 title: B4_1_Prosterne
 ---
 Enfant: sa veu dire quoi prosterne ?
+-> Ca veut dire que je trouve ton dessin très joli
 Hilda: Ça veut dire que je trouve ton dessin très joli
 Enfant: ma maman me di toujour que ces pa bien de mentir. mes merci ces tro genti =)
 <<jump Tu_veux_etre_ami>>
@@ -112,7 +122,10 @@ title: C1_bebe_cadum
 ---
 Enfant: je sui pa un bebe cadum ! jai 8 an dabord =( tes un gro caca
 Hilda: Oooh ça va, c'était une petite blague !
+-> Oooh ça va, c'était une petite blague !
 Hilda: Eh oh, t'es là ? Je suis désolée...
+<<wait 3>>
+-> Eh oh, t'es là ? Je suis désolée...
 Enfant: tes tro une mechante personne ! arete ou je vai pleurer.
 -> Oooooh ça va, je suis désolée, faut pas être susceptible à ce point haha ;)
     Hilda: Oooooh ça va, je suis désolée, faut pas être susceptible à ce point haha ;)
@@ -171,6 +184,7 @@ Enfant: bah... pourquoi tu veu pa voir ? tu maime pa ?
 title: D1_2_Vexe
 ---
 Enfant: a dakor je voi. ces pa grave. mai je veu come meme etre copine avec toi... si te plai. je sui tou seul moi
+-> Bon, tu as gagné, mais je veux la meilleure photo de Poupoule qu tu as =)
 Hilda: Bon, tu as gagné, mais je veux la meilleure photo de Poupoule que tu as =)
 <<jump D2_Montrer>>
 ===
@@ -254,8 +268,10 @@ Enfant: ces quoi une carte bleu ces come les carte pokemon et les diddl ?
 title: C4_Age
 ---
 Enfant: mes paren mon toujour di de pa doner mon age a des gen que je cone pa mai je sui en CE2 B
+-> Okay... Tes parents ne t'ont jamais dit de faire attention à qui tu parles sur l'ordinateur ? 
 Hilda: Okay... Tes parents ne t'ont jamais dit de faire attention à qui tu parles sur l'ordinateur ?
 Enfant: euuuuuu je ses pa... il mon di de pa parler au inconu dans la rue sur le pc il men on jamai parler. mai maintenan tu nes plu un inconu alor sa va =)))
+-> D'accord, je vois x). J'imagine que sous cette logique oui, je suis plus une inconnue.
 Hilda: D'accord, je vois x). J'imagine que sous cette logique oui, je suis plus une inconnue.
 <<jump Good_Fille>>
 ===
@@ -276,9 +292,9 @@ title: Good_Poupoule
 ---
 Enfant: on pouré dessiner Poupoule ! ces ma meilleur copine depui super longtemp mai elle est diferente de toi. je vai te montrer une photo pour quon dessine ensemble...
 Enfant: jen ai pleeeeeeein je prepare un classeur sur lecran pour tou te montrer ma super super copine de la mor qui tu
-Hilda: Hâte de voir ça ! Et au fait, c'est quoi ton prénom, ma super duper nouvelle petite soe--
+-> Hâte de voir ça ! Et au fait, c'est quoi ton prénom, ma super duper nouvelle petite soeur ?
+Hilda: Hâte de voir ça ! Et au fait, c'est quoi ton prénom, ma super duper nouvelle petite soeur ?
 //TURQUOISE
-//<<message_interrompu>>
 Enfant: NOOOOOOOON ;( ya mon papa qui mappel je doi ranger le bazar que jai mi dan le salon... je doi y aler sinon jevai etre prive dordinateur et je vai plu pouvoir te parler apre !!!! promet moi detre encore la quan je revienré...
 <<set $branche to "good">>
 <<jump Dossier_Apparait>>
@@ -287,9 +303,9 @@ Enfant: NOOOOOOOON ;( ya mon papa qui mappel je doi ranger le bazar que jai mi d
 title: D2_Montrer
 ---
 Enfant: tro cooool =D je vai tou les metre dans le classeur sur lecran pour te montrer
+-> Au fait, toi, tu t'appelles comment ?
 Hilda: Au fait, toi, tu t'appelles comment?
 //TURQUOISE
-//<<message_interrompu>>
 Enfant: ya mon papa qui mappel pour fer un truc pfffffff je revien !
 <<set $branche to "neutre">>
 <<jump Dossier_Apparait>>
@@ -298,7 +314,6 @@ Enfant: ya mon papa qui mappel pour fer un truc pfffffff je revien !
 title: Bad_Fin
 ---
 Enfant: et ba tu sais quoi et ba mon papa il mappel donc aurevoir
-//<<enfant_deconnecte>>
 <<set $branche to "bad">>
 <<jump Dossier_Apparait>>
 ===
