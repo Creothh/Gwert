@@ -17,10 +17,13 @@ public class PlayerScript : MonoBehaviour
 
     float nextFireTime;
 
+    private Animator animator;
+
     void Start()
     {
         rigidBody = GetComponent<Rigidbody2D>();
         position = GetComponent<Transform>();
+        animator = GetComponent<Animator>();
     }
 
     void Update()
@@ -50,6 +53,12 @@ public class PlayerScript : MonoBehaviour
             Instantiate(projectile, transform.position, Quaternion.identity);
             ammunition -= 1f;
             nextFireTime = Time.time + fireRate;
+            animator.SetBool("Shooting", true);
+        }
+
+        if (Keyboard.current.spaceKey.wasReleasedThisFrame)
+        {
+            animator.SetBool("Shooting", false);
         }
 
         ammunitionBar.fillAmount = ammunition / maxAmmo;

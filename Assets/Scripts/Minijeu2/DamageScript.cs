@@ -7,13 +7,10 @@ public class DamageScript : MonoBehaviour
     public float damagePoints;
     public float health;
 
-    private void OnCollisionEnter2D(Collision2D collision)
+
+    public void TakingDamage()
     {
-        if (collision.gameObject.tag == "Target")
-        {
-            Destroy(collision.gameObject);
-            damagePoints -= 1f;
-        }
+        damagePoints -= 1f;
     }
 
     private void Update()
