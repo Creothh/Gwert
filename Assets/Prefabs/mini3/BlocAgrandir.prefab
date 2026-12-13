@@ -44,7 +44,7 @@ GameObject:
   - component: {fileID: 2047518872988678480}
   - component: {fileID: 2737858293871542093}
   - component: {fileID: 489422420757516777}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: sizeButtonPressed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -182,7 +182,7 @@ GameObject:
   - component: {fileID: 172776967970291050}
   - component: {fileID: 4159141362794565071}
   - component: {fileID: 2366034402884761885}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AgrandirDetecteur
   m_TagString: Untagged
   m_Icon: {fileID: 0}

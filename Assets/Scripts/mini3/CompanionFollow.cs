@@ -60,6 +60,8 @@ public class CompanionFollow : MonoBehaviour
             groundCheckRadius,
             groundLayer
         );
+        if (isGrounded)
+            Debug.Log("compagnon grounded");
 
         Vector2 rayOrigin = (Vector2)transform.position
             + Vector2.up * obstacleCheckHeight;
@@ -74,6 +76,8 @@ public class CompanionFollow : MonoBehaviour
                 obstacleCheckDistance,
                 obstacleLayer
             );
+            if(hit)
+                Debug.Log("obstacle avant");
 
             obstacleAhead = hit.collider != null;
         }
@@ -85,6 +89,7 @@ public class CompanionFollow : MonoBehaviour
 
         if (obstacleAhead && isGrounded)
         {
+            Debug.Log("compagnon censé de sauter");
             rb.linearVelocity = new Vector2(
                 rb.linearVelocity.x,
                 jumpForce

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6825628679167912536}
   - component: {fileID: 8530296127564463649}
   - component: {fileID: 7096934441455571256}
-  m_Layer: 3
+  m_Layer: 0
   m_Name: cancelButtonPressed_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 1288419160213992320}
   - component: {fileID: 4698051922209541183}
   - component: {fileID: 7875866658097060965}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: boxDetecteur
   m_TagString: Untagged
   m_Icon: {fileID: 0}
