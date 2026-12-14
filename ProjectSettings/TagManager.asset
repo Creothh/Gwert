@@ -9,6 +9,7 @@ TagManager:
   - Score
   - Damage
   - PlayerSpawn
+  - Compagnon
   layers:
   - Default
   - TransparentFX
