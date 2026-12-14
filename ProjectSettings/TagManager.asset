@@ -8,6 +8,7 @@ TagManager:
   - Projectile
   - Score
   - Damage
+  - PlayerSpawn
   layers:
   - Default
   - TransparentFX

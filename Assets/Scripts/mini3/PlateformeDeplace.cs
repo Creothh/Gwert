@@ -30,7 +30,7 @@ public class PlateformeDeplace : MonoBehaviour
 
         if (Vector3.Distance(transform.position, target.position) < 0.3f )
         {
-            Debug.Log("Les plateformes sont censées de bouger mtn");
+            //Debug.Log("Les plateformes sont censées de bouger mtn");
             destPoint = (destPoint + 1) % waypoints.Length;
             target = waypoints[destPoint];
         }

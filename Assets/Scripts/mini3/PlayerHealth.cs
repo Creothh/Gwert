@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour
 
     public SpriteRenderer graphics;
     public HealthBar healthBar;
+    public ZoneElinimation zoneElinimation;
 
     void Start()
     {
@@ -19,21 +20,30 @@ public class PlayerHealth : MonoBehaviour
         healthBar.SetMaxHealth(maxHealth);
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.H))
-            TakeDamage(25);
-    }
+    //void Update()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.H))
+    //        TakeDamage(25);
+    //}
 
     public void TakeDamage (int damage)
     {
        if(!isInvinsible)
         {   currentHealth -= damage;
             healthBar.SetHealth(currentHealth);
+            Debug.Log("currunt healty : " +  currentHealth);
 
             isInvinsible=true;
             StartCoroutine(InvincibilityFlash());
             StartCoroutine(HandleInvinsibilityDelay());
+        }
+       if (currentHealth <= 0)
+       {
+            Debug.Log("current health <= 0");
+            StartCoroutine(zoneElinimation.RespawnAnime());
+
+            currentHealth = maxHealth;
+            healthBar.SetMaxHealth(maxHealth);
         }
     }
 

@@ -60,8 +60,8 @@ public class CompanionFollow : MonoBehaviour
             groundCheckRadius,
             groundLayer
         );
-        if (isGrounded)
-            Debug.Log("compagnon grounded");
+        //if (isGrounded)
+        //    Debug.Log("compagnon grounded");
 
         Vector2 rayOrigin = (Vector2)transform.position
             + Vector2.up * obstacleCheckHeight;
