@@ -11,6 +11,7 @@ public class DialogueCommands : MonoBehaviour
     [SerializeField] Sprite[] drawings;
 
     [SerializeField] GameObject gameOverScreen;
+    [SerializeField] GameObject folderIcon;
 
     void Awake()
     {
@@ -18,6 +19,7 @@ public class DialogueCommands : MonoBehaviour
         dialogueRunner.AddCommandHandler("relance_logiciel", appWindow.OpenWindow);
         dialogueRunner.AddCommandHandler<string>("affiche_dessin", ShowDrawing);
         dialogueRunner.AddCommandHandler("game_over", GameOver);
+        dialogueRunner.AddCommandHandler("dossier_apparait", ShowFolder);
     }
 
     void ShowDrawing(string drawingName)
@@ -45,6 +47,12 @@ public class DialogueCommands : MonoBehaviour
     public void RestartGame()
     {
         gameOverScreen.SetActive(false);
+    }
+
+    
+    void ShowFolder()
+    {
+        folderIcon.SetActive(true);
     }
 
     void Update()
