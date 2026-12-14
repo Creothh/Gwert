@@ -13,6 +13,7 @@ public class AppWindow : MonoBehaviour
 
     public void CloseWindow()
     {
+        Debug.Log("CloseWindow appelée sur " + gameObject.name);
         windowPrefab.SetActive(false);
     }
 

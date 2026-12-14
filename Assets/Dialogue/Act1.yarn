@@ -243,7 +243,7 @@ Hilda: La pauvre, elle n'a vraiment pas l'air d'avoir une vie marrante... #pense
 title: Dossier_Apparait
 ---
 //TURQUOISE : en arrière-plan, derrière la fenêtre de l'application
-//<<dossier_apparait>>
+<<dossier_apparait>>
 Hilda: Moi qui voulais un peu de rebondissement dans ma vie... Je me demande quand même qui est cette enfant. #pensee
 Hilda: En attendant son retour, je vais continuer à fouiller un peu le PC. #pensee
 //TURQUOISE : le joueur ferme la fenêtre, le dossier « Photo super anniversere » est apparu sur le bureau
