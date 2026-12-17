@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Unity.VisualScripting;
+using System.Collections;
 
 public class PlayerScript : MonoBehaviour
 {
@@ -14,6 +16,11 @@ public class PlayerScript : MonoBehaviour
     public float ammunition;
     public float reloading;
     public float maxAmmo;
+
+    public float upgradeDuration;       
+    public float bulletHellFireRate;
+
+    private bool canUseSpace = true;
 
     float nextFireTime;
 
@@ -48,7 +55,7 @@ public class PlayerScript : MonoBehaviour
 
         rigidBody.linearVelocity = moveInput.normalized * speed;
 
-        if (Keyboard.current.spaceKey.isPressed && ammunition > 1f && Time.time >= nextFireTime)
+        if (Keyboard.current.spaceKey.isPressed && ammunition > 1f && Time.time >= nextFireTime && canUseSpace != false)
         {
             Instantiate(projectile, transform.position, Quaternion.identity);
             ammunition -= 1f;
@@ -62,5 +69,30 @@ public class PlayerScript : MonoBehaviour
         }
 
         ammunitionBar.fillAmount = ammunition / maxAmmo;
+    }
+
+    public void BulletHell()
+    {
+        StartCoroutine(SpawnBullets());
+    }
+
+    private IEnumerator SpawnBullets()
+    {
+        canUseSpace = false;
+
+        float timer = 0f;
+
+        while (timer < upgradeDuration)
+        {
+            Instantiate(projectile, transform.position, transform.rotation);
+            animator.SetBool("BulletHell", true);
+
+            yield return new WaitForSeconds(bulletHellFireRate);
+
+            timer += bulletHellFireRate;
+        }
+
+        canUseSpace = true;
+        animator.SetBool("BulletHell", false);
     }
 }

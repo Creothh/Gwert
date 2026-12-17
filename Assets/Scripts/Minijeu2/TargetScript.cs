@@ -2,6 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
+using Yarn.Compiler.Upgrader;
 
 public class TargetScript : MonoBehaviour
 {
@@ -9,6 +10,11 @@ public class TargetScript : MonoBehaviour
     public float speed;
     private ScoreManager scoreManager;
     private DamageScript damageScript;
+    public GameObject upgrade;
+    public GameObject droppedScore;
+    public GameObject explosion;
+
+    public int points;
 
     private void Start()
     {
@@ -24,9 +30,24 @@ public class TargetScript : MonoBehaviour
     {
         if (collision.gameObject.tag == "Projectile")
         {
+            if (upgrade != null)
+            {
+                Instantiate(upgrade, transform.position, Quaternion.identity);
+            }
+
+            if (droppedScore != null)
+            {
+                Instantiate(droppedScore, transform.position, Quaternion.identity);
+            }
+
+            if (explosion != null)
+            {
+                Instantiate(explosion, transform.position, Quaternion.identity);
+            }
+
             Destroy(collision.gameObject);
             Destroy(gameObject);
-            scoreManager.Scoring();
+            scoreManager.Scoring(points);
         }
 
         if (collision.gameObject.tag == "Damage")

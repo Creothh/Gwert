@@ -11,9 +11,9 @@ public class ScoreManager : MonoBehaviour
         scoreText = GameObject.FindWithTag("Score").GetComponent<TextMeshProUGUI>();
     }
 
-    public void Scoring()
+    public void Scoring(int points)
     {
-        score++;
+        score += points;
         scoreText.text = score.ToString();
     }
 }
