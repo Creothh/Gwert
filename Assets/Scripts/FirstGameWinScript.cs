@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 public class FirstGameWinScript : MonoBehaviour
 {
+
     public List<Image> winImages = new List<Image>();
 
     public void WinCondition()
@@ -13,6 +14,7 @@ public class FirstGameWinScript : MonoBehaviour
         {
             if (winImages[i].transform.GetSiblingIndex() != 0)
             {
+  
                 return;
             }
         }
