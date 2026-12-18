@@ -179,7 +179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a93575cd804e8614a8d1191d32301872, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetScript
-  speed: 5
+  speed: 3
   upgrade: {fileID: 0}
   droppedScore: {fileID: 0}
   explosion: {fileID: 2120550157637354778, guid: 539bafdb72d2cf941aa86e560eed0c5a, type: 3}

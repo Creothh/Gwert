@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6599942c3d3cc47b6120cec4dfee71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DroppedScoreScript
-  speed: 1
+  speed: 6
 --- !u!50 &-8918036155893764369
 Rigidbody2D:
   serializedVersion: 5

@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc67e2892baa0e43afa3649ad1a2c28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeScript
-  speed: 1
+  speed: 6
 --- !u!50 &7765547692312504130
 Rigidbody2D:
   serializedVersion: 5

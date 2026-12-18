@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileScript
   speed: 5
-  maxRange: 13
+  maxRange: 5
   minRange: -13
   minHorRange: -13
   maxHorRange: 13
