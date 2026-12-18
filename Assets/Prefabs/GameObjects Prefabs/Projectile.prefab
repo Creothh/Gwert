@@ -107,7 +107,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileScript
   speed: 5
-  maxRange: 5.2
+  maxRange: 13
+  minRange: -13
+  minHorRange: -13
+  maxHorRange: 13
+  direction: {x: 0, y: 1}
 --- !u!50 &6320389472231652264
 Rigidbody2D:
   serializedVersion: 5

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 435556709308346018}
   - component: {fileID: 5133037872517645704}
   m_Layer: 0
-  m_Name: Door
+  m_Name: (Old)Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
