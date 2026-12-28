@@ -12,16 +12,26 @@ public class DialogueCommands : MonoBehaviour
 
     [SerializeField] GameObject gameOverScreen;
     [SerializeField] GameObject folderIcon;
+    [SerializeField] GameObject spacecakeIcon;
+
+
 
     void Awake()
     {
+        dialogueRunner.AddCommandHandler("game_over", GameOver);
+        // Acte 1 
         dialogueRunner.AddCommandHandler("ferme_fenetre", appWindow.CloseWindow);
         dialogueRunner.AddCommandHandler("relance_logiciel", appWindow.OpenWindow);
         dialogueRunner.AddCommandHandler<string>("affiche_dessin", ShowDrawing);
-        dialogueRunner.AddCommandHandler("game_over", GameOver);
         dialogueRunner.AddCommandHandler("dossier_apparait", ShowFolder);
+
+        // Acte 2 
+        dialogueRunner.AddCommandHandler("notification_tchat", appWindow.OpenWindow);
+        dialogueRunner.AddCommandHandler("temps_attente_18h", TimeSkip);
+        dialogueRunner.AddCommandHandler("jeu_ouvrable_sur_bureau", ShowSpacecakeIcon);
     }
 
+    // fonctions acte 1
     void ShowDrawing(string drawingName)
     {
         foreach (Sprite drawing in drawings)
@@ -53,6 +63,19 @@ public class DialogueCommands : MonoBehaviour
     void ShowFolder()
     {
         folderIcon.SetActive(true);
+    }
+
+
+    // fonctions Acte 2
+    void ShowSpacecakeIcon()
+    {
+        spacecakeIcon.SetActive(true);
+    }
+
+    // placeholder: later clock at 18:00 et "1 hour later" truc
+    void TimeSkip()
+    {
+        Debug.Log("18h");
     }
 
     void Update()

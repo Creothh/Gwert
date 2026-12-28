@@ -1,0 +1,725 @@
+title: Act2
+---
+// Figma 77:646
+// Point d'entree de l'acte 2, a lancer apres le mini-jeu 1 (Act1 ne saute jamais ici)
+<<set $branche_depart to $branche>>
+// Apres avoir parcouru les documents du dossier debloque, Hilda revient 1 heure plus tard, il est 18h
+<<temps_attente_18h>>
+<<if $branche == "bad">>
+    <<jump A2_Bad_01_ah_imagine_que>>
+<<elseif $branche == "good">>
+    <<jump A2_Good_01_ma_super_duper>>
+<<else>>
+    <<jump A2_Neutre_01_tadam_bibidibabidi_bou>>
+<<endif>>
+===
+
+title: A2_Bad_01_ah_imagine_que
+---
+// Figma 150:571
+// (Une notification dans le tchat apparait)
+<<notification_tchat>>
+// Apparition d'un dessin représentant une femme à l'aspect disgracieux, melant nez crochu, pustule, dents pointus et cheveux en bataille
+<<affiche_dessin dessin_sorciere>>
+// Un nouveau dessin est apparu, celui là est nettement plus appliqué que le precedent. Le moins qu'on puisse dire c'est que la personne qui en est à l'origine à vraiment mis du coeur à l'ouvrage
+<<affiche_dessin dessin_sorciere_applique>>
+Hilda: Ah, j'imagine que ce dessin me représente, niveau cadeau j'ai connu mieux... #pensee
+-> Ma belle, t'as oublié un truc sur ton dessin...
+    Hilda: Ma belle, t'as oublié un truc sur ton dessin...
+    <<jump A2_Bad_02_mon_enorme_ptite>>
+-> C'est moi ce truc ?
+    Hilda: C'est moi ce truc ?
+    <<jump A2_Bad_03_est_mignon_que>>
+-> Faire un dessin à ton tour en reprenant le sien et en ajoutant ton grain de sel #pensee
+    <<jump A2_Bad_22_haha_trop_drole>>
+===
+
+title: A2_Bad_02_mon_enorme_ptite
+---
+// Figma 150:724
+Hilda: Mon énorme c** de petite co*** que tu es. Je vais te défo-
+Narrateur: Mais ça va pas ?! Tu veux faire la route négative ? Très bien. Par contre, c'est pas une raison pour agresser la gamine !! T'es complètement folle, ma pauvre fille !
+<<game_over>>
+<<stop>>
+===
+
+title: A2_Bad_03_est_mignon_que
+---
+// Figma 150:802
+Hilda: C'est mignon que tu aies pris de ton temps pour moi. Dommage pour toi, je suis beaucoup plus belle que ça
+Enfant: Sa doi etre sa oui Ces exactemen le genre de phrase que dirait une grosse moche comme toi
+Enfant: Alors que moi je suis belle comme Britney Spears =p
+Hilda: Britney Spears... ? Elle est pas un peu jeune pour connaître cette artiste ? #pensee
+-> Mais à ton âge tu connais Britney Spears ?
+    Hilda: Mais à ton âge tu connais Britney Spears ?
+    <<jump A2_Bad_04_veux_dire_ca>>
+-> Moi aussi j'aime beaucoup Britney !
+    Hilda: Moi aussi j'aime beaucoup Britney !
+    <<jump A2_Bad_14_enfin_aimais_trop>>
+===
+
+title: A2_Bad_04_veux_dire_ca
+---
+// Figma 151:982
+Hilda: J'veux dire, ça fait loooongtemps qu'elle fait plus rien, c'est plus de ma génération
+Enfant: Ah mais tu dis n'importe quoi en plus ces trop mon rêve de ma vie de la voir en concert mais mes parents me disent que ces trop cher
+Enfant: ma préféré de l'album c'est Sometimes comprend rien au parole mais elle doit dire des trucs trop beau dedans
+Enfant: En plus elle est trop belle et elle a un mec trop beau
+Enfant: Contrairement à toi =p
+Hilda: Comment ça, contrairement à moi ??
+Enfant: Bah t'es vieille et tu passes ta soirée à parler avec moi t'as pas de travail t'as pas d'enfant t'as pas de parent ?
+-> Cela ne te regarde pas
+    Hilda: Cela ne te regarde pas
+    <<jump A2_Bad_05_et_toi_tu>>
+-> Je pourrais te poser les mêmes questions
+    Hilda: Je pourrais te poser les mêmes questions
+    <<jump A2_Bad_13_toi_aussi_tu>>
+===
+
+title: A2_Bad_05_et_toi_tu
+---
+// Figma 151:1305
+Hilda: Et toi tu n'as pas des choses à faire ? Genre des devoirs ?
+<<if $c1_1_choisi>>
+    <<jump A2_Bad_06_oooooh_ca_va>>
+<<elseif $c5_1_choisi>>
+    <<jump A2_Bad_12_ba_je_comprend>>
+<<else>>
+    <<jump A2_Bad_08_moi_je_ai>>
+<<endif>>
+===
+
+title: A2_Bad_06_oooooh_ca_va
+---
+// Figma 151:1380
+Enfant: Oooooh ça va je suis désolée faut pas être susceptible à ce point haha ;)
+<<jump A2_Bad_07_je_reve_ou>>
+===
+
+title: A2_Bad_07_je_reve_ou
+---
+// Figma 151:1442
+Hilda: Je rêve où cette gamine s'amuse à reprendre mes mots ? #pensee
+<<jump A2_Bad_08_moi_je_ai>>
+===
+
+title: A2_Bad_08_moi_je_ai
+---
+// Figma 151:1411
+Enfant: Moi je t'ai dit que j'étais toute seule et que mes parents n'avaient jamais le temps pour moi
+Enfant: J'étais juste curieuse... Moi j'ai au moins Poupoule mais toi tu as qui ?
+-> Encore une fois, ça te regarde pas, gamine
+    Hilda: Encore une fois, ça te regarde pas, gamine
+    <<jump A2_Bad_09_je_ai_pas>>
+-> Mes parents ne sont plus là, d'accord !
+    Hilda: Mes parents ne sont plus là, d'accord !
+    <<jump A2_Bad_11_ma_mere_est>>
+===
+
+title: A2_Bad_09_je_ai_pas
+---
+// Figma 152:1718
+Hilda: Je n'ai pas envie d'en parler et encore moins à une inconnue. Tu peux le comprendre ça ?
+<<jump A2_Bad_10_sauf_que_je>>
+===
+
+title: A2_Bad_10_sauf_que_je
+---
+// Figma 152:1783
+Enfant: Sauf que je suis pas bête j'ai compris c'est parce que t'as personne
+Enfant: T'es énervée parce que t'as personne =)
+Enfant: En même temps avec un caractère comme ça...
+Hilda: Mais quelle petite peste ! Je vais lui remettre les idées en place #pensee
+Hilda: On ne t'a jamais dit que c'est impoli de juger les gens ?
+Enfant: Pffff tu parles vraiment comme une vieille hihi comme Maitresse Sandy
+Enfant: Moi je sais pas parler comme les grands par contre je sais jouer comme personne
+Enfant: Comme t'as rien d'autres à faire je te défis à Space Cake
+Enfant: Si je gagne tu me dis ta vie si tu gagnes... je te fais le plus beau dessin du monde
+Enfant: Mais avec tes doigts de vieille sorcière toute fripée ça va être compliqué alors je comprendrai que tu te sentes pas à la hauteur
+Hilda: Mon Dieu, ce que je déteste les enfants. #pensee
+Hilda: Tu viendras pas pleurer quand j'aurai explosé ton record
+Enfant: C'est ce qu'on va voir
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Bad_11_ma_mere_est
+---
+// Figma 151:1616
+Hilda: Ma mère est partie dans le ciel quand j'avais 13 ans...
+Hilda: Mon papa, lui, c'était il y a une semaine. Ils me manquent beaucoup
+Hilda: Donc au fond tu as un peu raison et on est un peu similaires, toi et moi. Je n'ai personne non plus.
+Enfant: Ooh je suis désolée... ça explique pourquoi tu étais un peu zinzin Ces parce que tu es triste Je te pardonne si tu veux
+Enfant: Je ces pas si ça peut te remonter le moral mais je joue tout le temps à un jeu de gateau et c'est rigolo C'est Space Cake
+Enfant: Je suis trop forte dessus et c'est mon jeu préféré de toute ma vie... J'y joue souvent quand je me sens triste
+Enfant: Et moi j'aime pas voir les gens triste alors... Tu sais quoi j'ai une idée
+Enfant: Si tu bats mon records et bah je te ferrai un beau dessin pour que tu sois heureuse
+Enfant: Si je te bat et bah tu dois continuer de parler avec moi et tu promets de pas m'abandonner à la poubelle
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Hilda: C'est d'accord, j'accepte le marché
+Enfant: Super ! Bonne chance j'ai jamais perdu a ce jeu =p
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Bad_12_ba_je_comprend
+---
+// Figma 151:1362
+Enfant: Ba je comprend pas tu prends tout mal Faut que tu te remettes en question aussi un peu =))
+<<jump A2_Bad_07_je_reve_ou>>
+===
+
+title: A2_Bad_13_toi_aussi_tu
+---
+// Figma 167:1654
+Hilda: Toi aussi tu passes ta soirée à parler avec moi, et en plus tu reviens
+<<jump A2_Bad_08_moi_je_ai>>
+===
+
+title: A2_Bad_14_enfin_aimais_trop
+---
+// Figma 152:1856
+Hilda: Enfin... j'aimais trop quand j'étais petite, je l'écoutais tout le temps !
+Hilda: J'suis étonnée qu'à ton âge tu la connaisses.
+Hilda: Les jeunes de ton âge écoutent plutôt des trucs genre Katseye ou Théodora
+<<if $c1_choisi>>
+    <<jump A2_Bad_15_si_je_peux>>
+<<else>>
+    <<jump A2_Bad_21_euh_theodora_qui>>
+<<endif>>
+===
+
+title: A2_Bad_15_si_je_peux
+---
+// Figma 152:1911
+Enfant: Si je peux me permettre tu m'as dit que je faisais des fautes mais "Katseye" ça sécrit Cat's Eye
+<<jump A2_Bad_16_en_plus_dans>>
+===
+
+title: A2_Bad_16_en_plus_dans
+---
+// Figma 152:1994
+Enfant: En plus dans le dessin animé Cat's Eye elles font pas de musiques donc tu dis n'importe quoi encore
+<<jump A2_Bad_17_aurais_pas_du>>
+===
+
+title: A2_Bad_17_aurais_pas_du
+---
+// Figma 152:2045
+Enfant: J'aurais pas du te faire en sorcière j'aurais du te dessiner en grosse folle qui dit n'importe quoi
+-> Quel charme. C'est ta maman qui t'apprend à parler comme ça ?
+    Hilda: Quel charme. C'est ta maman qui t'apprend à parler comme ça ?
+    <<jump A2_Bad_18_tu_penses_qu>>
+-> C'est déjà un peu plus flatteur
+    Hilda: C'est déjà un peu plus flatteur
+    <<jump A2_Bad_20_au_moins_tu>>
+===
+
+title: A2_Bad_18_tu_penses_qu
+---
+// Figma 159:1253
+Hilda: Tu penses qu'elle serait fière d'apprendre comment tu parles ?
+Enfant: Ma maman elle a jamais le temps Elle préfère s'occuper d'autres enfants plutot que moi
+Enfant: Donc non c'est pas ma maman et j'ai appris à dessiner toute seule comme une grande
+Enfant: Et toi ? Tu penses ta maman elle serait fière de voir que t'es trop méchante et froide !
+Enfant: Parce que si t'aimes autant te moquer parce que je suis toute seule
+Enfant: C'est parce que toi t'es super populaire et c'est pour ça que t'es méchante ?
+-> Mes parents ne sont plus là, d'accord !
+    Hilda: Mes parents ne sont plus là, d'accord !
+    <<jump A2_Bad_11_ma_mere_est>>
+-> Ne parle pas de ma mère
+    Hilda: Ne parle pas de ma mère
+    <<jump A2_Bad_19_suis_mechante_parce>>
+===
+
+title: A2_Bad_19_suis_mechante_parce
+---
+// Figma 167:1550
+Hilda: J'suis méchante parce que tu es insupportable
+Hilda: Pour te faire comprendre que si tu étais moins chiante, eh bah peut-être que les gens seraient plus gentils avec toi
+Enfant: Maman elle me dit toujours que la gentilesse ça se mérite
+<<jump A2_Bad_10_sauf_que_je>>
+===
+
+title: A2_Bad_20_au_moins_tu
+---
+// Figma 177:3226
+Hilda: Au moins tu exprimes bien ce que tu penses des autres
+Enfant: Pfff tu parles comme ma maîtresse Sandy
+<<jump A2_Commun_01_as_quel_age>>
+===
+
+title: A2_Bad_21_euh_theodora_qui
+---
+// Figma 152:1952
+Enfant: Euh... Théodora qui ? Connais pas
+<<jump A2_Bad_16_en_plus_dans>>
+===
+
+title: A2_Bad_22_haha_trop_drole
+---
+// Figma 154:3088
+// Tu dessines cette vieille sorcière offrant un cadeau à une jolie princesse avec marqué "nous" au dessus du dessin
+<<affiche_dessin dessin_hilda_sorciere_princesse_nous>>
+Enfant: Haha trop drole tu m'as fait en sorcière moche mais laisse moi te dire que t'as rien d'une princesse
+Hilda: Mais qui t'a dit que j'étais la princesse ?
+Enfant: Oh
+Enfant: Eh bah
+// Un nouveau dessin est apparu avec ette fois-ci une sorcière magicienne beaucoup plus belle
+<<affiche_dessin dessin_sorciere_magicienne>>
+Enfant: J'ai refait parce que en vrai je pense que t'es pas comme la sorcière de blanche neige
+Hilda: Mooooh t'es trop mignonne, merci beaucoup =)
+-> Wow, il est tellement beau
+    Hilda: Wow, il est tellement beau
+    <<jump A2_Bad_23_vais_directement_le>>
+-> Tu regardes quoi comme dessin animé ?
+    Hilda: Tu regardes quoi comme dessin animé ?
+    <<jump A2_Commun_09_aime_troooooooop_les>>
+===
+
+title: A2_Bad_23_vais_directement_le
+---
+// Figma 180:1471
+Hilda: J'vais directement le mettre dans ma story mdrrr
+Enfant: C'est quoi une story ?
+Hilda: Bah, genre sur Instagram quoi ?
+Enfant: Mais c'est quoi ça ?
+Hilda: Mais t'es sûre d'être une enfant ? Comment tu peux pas connaître Instagram ?
+<<jump A2_Bad_17_aurais_pas_du>>
+===
+
+title: A2_Neutre_01_tadam_bibidibabidi_bou
+---
+// Figma 153:2663
+// (Une notification dans le tchat apparait)
+<<notification_tchat>>
+Enfant: Tadam bibidibabidi bou je suis re là
+Enfant: Je devais aussi aider papa à sortir les courses de la voiture y'avait 6 sac super super lourd=O
+Enfant: T'es là ? Tu faisais quoi en attendant ?
+-> Je travaillais
+    Hilda: Je travaillais
+    <<jump A2_Neutre_02_ai_encore_pleins>>
+-> Pas grand-chose
+    Hilda: Pas grand-chose
+    <<jump A2_Neutre_05_ah_moi_aussi>>
+===
+
+title: A2_Neutre_02_ai_encore_pleins
+---
+// Figma 189:1887
+Hilda: J'ai encore plein de choses à faire pour quand je retournerai au travail.
+Hilda: Des tableurs et des documents super ennuyeux mais c'est comme ça, on n'a pas le choix quand on est adulte
+Enfant: Quoi ?? mais quand on est adulte on est pas juste libre de faire ce qu'on veut ?
+Hilda: Alors... Si, mais pour ça il faut beaucoup d'argent, et l'argent ça ne pousse malheureusement pas sur les arbres
+Hilda: Puis ça dépend du métier que tu fais, mais parfois il faut aussi travailler à la maison
+Enfant: Pfffff c'est trop nul comment ça quand on est adulte on doit encore faire des devoirs... Moi je veux juste être tranquille et jouer et regarder des dessins animés
+-> Tu regardes quoi comme dessin animé ?
+    Hilda: Tu regardes quoi comme dessin animé ?
+    <<jump A2_Commun_09_aime_troooooooop_les>>
+-> Tu verras, c'est pas si horrible d'être adulte
+    Hilda: Tu verras, c'est pas si horrible d'être adulte
+    <<jump A2_Neutre_03_en_plus_tu>>
+===
+
+title: A2_Neutre_03_en_plus_tu
+---
+// Figma 189:2193
+Hilda: En plus tu as encore beaucoup de temps avant de te tracasser avec ça
+Hilda: Puis y a pas de raison de t'inquiéter, être adulte c'est cool aussi parfois
+Hilda: Tu pourras te coucher à l'heure que tu veux, laisser ta chambre en bazar sans que personne ne te dise rien
+Hilda: Tu feras plein de voyages, tu iras à plein de concerts
+Hilda: Tu prendras plein de photos qui resteront à jamais dans ton téléphone
+Enfant: Attends attends t'es riche ?
+Hilda: Euh... non, enfin, je survis quoi, pourquoi ?
+Enfant: Ben oui parce que les photos ca coute trop cher ! papa dit que la pellicule cest 24 photos et apres faut payer pour les faire developper
+Enfant: et en plus il y en a des ratées papa dit que cest de largent jete
+Enfant: Maman elle en prend jamais plus de quelques unes aux vacances sinon on a plus dargent pour les glaces
+Hilda: Ils sont vraiment à l'ancienne, cette famille, ils doivent aimer le côté vintage de leurs jeunes années #pensee
+Hilda: Mais chez nous aussi, on les comptait, les photos #pensee
+Hilda: Mais ça coûte pas grand-chose les photos aujourd'hui tu sais ?
+Enfant: QUOI alors papa et maman m'aurait menti pour m'acheter moins de cadeaux en vacances ?
+-> Ahah, qui sait ?
+    Hilda: Ahah, qui sait ?
+    <<jump A2_Neutre_04_ou_alors_ils>>
+-> Je ne devrais pas te dire ça, mais on ment tous un peu, les adultes
+    Hilda: Je ne devrais pas te dire ça, mais on ment tous un peu, les adultes
+    <<jump A2_Commun_10_un_niveau_plus>>
+===
+
+title: A2_Neutre_04_ou_alors_ils
+---
+// Figma 189:2631
+Hilda: Ou alors ils voulaient juste garder l'argent pour les glaces en dehors des vacances
+Enfant: Bah si c'est ça j'attends toujours haha
+Enfant: Maman elle dit toujours que quand je serai grande je comprendrai
+Enfant: Mais elle elle a 40 ans et y'a pleins de trucs qu'elle comprend pas
+Enfant: Après elle est très belle et elle connais pleins de trucs trop cool !
+Enfant: C'est aussi pour ça que moi j'ai hate de grandir pour comprendre pleins de trucs
+<<jump A2_Commun_06_et_toi_ta>>
+===
+
+title: A2_Neutre_05_ah_moi_aussi
+---
+// Figma 189:2128
+Enfant: Ah moi aussi parfois je fais pas grand chose
+Enfant: Enfin moi je dessine je joue avec Poupoule je chante les chansons de mes disneys préférés...
+Enfant: Et toi tu fais quoi quand tu t'ennuies ?
+Hilda: Euh... rien
+Hilda: Juste, je perds du temps j'imagine, sur mon téléphone ou sur l'ordinateur
+Enfant: Mais les adultes ont le droit de s'ennuyer ? Papa dit tout le temps qu'il a pas le temps de s'ennuyer
+Enfant: Du coup moi ça m'inquiète quand je serai adulte ça veut dire j'aurais plus le temps de dessiner avec Poupoule ?
+-> Tu verras, c'est pas si horrible d'être adulte
+    Hilda: Tu verras, c'est pas si horrible d'être adulte
+    <<jump A2_Neutre_03_en_plus_tu>>
+-> Honnêtement, on en a moins.
+    Hilda: Honnêtement, on en a moins.
+    <<jump A2_Neutre_06_mais_on_peut>>
+===
+
+title: A2_Neutre_06_mais_on_peut
+---
+// Figma 190:3067
+Hilda: Mais on peut en garder si on y tient.
+Hilda: Et moi, ce soir, j'ai bien envie de m'y remettre
+Enfant: De quoi ?
+Hilda: Toi, même quand tu dis que tu fais rien, en vérité tu dessines, tu joues etc.
+Hilda: J'adorais dessiner avant, il est grand temps que je m'y remette
+<<jump A2_Commun_12_ca_te_dis>>
+===
+
+title: A2_Good_01_ma_super_duper
+---
+// Figma 153:2698
+// (Une notification dans le tchat apparait)
+<<notification_tchat>>
+Enfant: Ma super duper copiiiiiiine jespere que t'es encore la pitié =(
+Hilda: Haha, ma super duper copine, tu m'as pas laissé le temps de te répondre, mais oui, je suis encore là.
+Enfant: ouuuuf j'ai eu super peur ! J'ai du ranger pleins de trucs et mon papa il était pas content du tout
+Enfant: Je lui ai pas parlé de toi parce que si il débranche l'ordinateur je pourrai plus jamais te parler
+Enfant: De toute façon il aurait pas le temps de m'écouter comme d'habitude
+Hilda: Mais tes parents ne t'écoutent vraiment jamais ?
+Enfant: Si si parfois mais là maman est encore au travail et papa est au téléphone avec un monsieur ils parlent de travail je sais pas quoi...
+Enfant: Il a même pas remarqué que j'étais sur l'ordinateur Bref il a pas le temps...
+Enfant: Mais toi ma super duper copine t'as du temps toi ?
+Enfant: T'as pas de travail ?
+Hilda: Si, mais en ce moment c'est compliqué, je suis en arrêt de travail pendant un moment
+Enfant: Ah mais c'est trop cool comme ça on peut passer encore plus de temps toutes les deux !
+Enfant: Tu veux bien ???
+-> Oui, pourquoi pas ? J'ai le temps =)
+    Hilda: Oui, pourquoi pas ? J'ai le temps =)
+    <<jump A2_Commun_12_ca_te_dis>>
+-> T'as même pas besoin de poser la question
+    Hilda: T'as même pas besoin de poser la question
+    <<jump A2_Good_02_je_suis_reste>>
+===
+
+title: A2_Good_02_je_suis_reste
+---
+// Figma 190:4004
+Hilda: Je suis restée quand t'étais partie et je suis encore là
+Hilda: Alors oui, on peut passer tout le temps que tu veux ensemble
+Enfant: Mais... on m'a jamais dit ça de toute ma vie
+Enfant: Tu me promets que tu me ments pas hein ?
+Hilda: Promis =)
+Enfant: Non promis jure crache ?
+Hilda: Haha, bon oui promis jure crache sur l'infini de l'univers
+Enfant: T'es la meilleure des super duper copine que j'ai eu de toute ma vie de toujours
+Enfant: j'ai envie de pleurer tellement je suis contente
+Enfant: Attends 2 secondes !
+// Un nouveau dessin apparait, on y voit une petite fille qui tient la main d'une poule et la main d'une grande fille, elles ont toutes les 2 les mêmes couleurs de yeux et de cheveux
+<<affiche_dessin dessin_nous>>
+Enfant: Regarde c'est nous !
+Hilda: Comment tu sais à quoi je ressemble ?
+Enfant: Bah t'es comme trop ma super duper soeur et la soeur d'Elodie et elle et bah elles se ressemblent grave donc je t'ai fait comme moi comme du coup bah on est des fausses vraies de soeurs de coeurs de l'infini
+Hilda: Mooooooooh t'es trop mignonne, c'est moi qui vais pas tarder à pleurer si tu continues
+-> C'est la première fois depuis longtemps que quelqu'un me dit un truc comme ça
+    Hilda: C'est la première fois depuis longtemps que quelqu'un me dit un truc comme ça
+    <<jump A2_Commun_13_ah_bon_mais>>
+-> Ne t'attache pas trop…
+    Hilda: Ne t'attache pas trop…
+    <<jump A2_Good_03_je_suis_juste>>
+===
+
+title: A2_Good_03_je_suis_juste
+---
+// Figma 195:2972
+Hilda: Je suis juste quelqu'un sur un ordinateur =)
+Enfant: Ah... d'accord...
+Enfant: pourquoi tu dis ça ? J'ai fait un truc pas bien ?
+Enfant: cest parce que tu as pas le droit davoir des copine ? ta maman elle veut pas ?
+-> Elle n'est plus là, elle est partie il y a longtemps
+    Hilda: Elle n'est plus là, elle est partie il y a longtemps
+    <<jump A2_Commun_07_oh_je_suis>>
+===
+
+title: A2_Commun_01_as_quel_age
+---
+// Figma 159:1507
+Enfant: t'as quel âge toi ? t'es vachement vieille ?
+-> L'âge d'être ta mère
+    Hilda: L'âge d'être ta mère
+    <<jump A2_Commun_02_hein_ma_maman>>
+-> J'ai 35 ans
+    Hilda: J'ai 35 ans
+    <<jump A2_Commun_05_appelerai_pas_ca>>
+===
+
+title: A2_Commun_02_hein_ma_maman
+---
+// Figma 167:1756
+Enfant: Hein ? Ma maman elle dit tout le temps qu'elle a l'age de Madonna
+Enfant: On l'écoute tout le temps à la maison
+Hilda: Attends, tu as 8 ans et ta mère a l'âge de Madonna ?
+Enfant: C'est ce qu'elle dit
+Hilda: Mais Madonna a 68 ans ? #pensee
+Hilda: Tes parents t'ont eue tard, dis donc
+Enfant: Hein ? Bah pas du tout elle est jeune ma mère elle a que 40 ans T'es rigolote tu dis n'importe quoi t'es zinzin ou quoi ?
+Hilda: C'est moi qui suis folle ou ? #pensee
+-> C'est toi qui dis n'importe quoi !
+    Hilda: C'est toi qui dis n'importe quoi !
+    <<jump A2_Commun_03_tu_serais_pas>>
+-> Oui tu as raison
+    Hilda: Oui tu as raison
+    <<jump A2_Commun_04_je_suis_completement>>
+===
+
+title: A2_Commun_03_tu_serais_pas
+---
+// Figma 169:2186
+Hilda: Tu serais pas une petite menteuse par hasard ?
+Enfant: Mais je suis pas une menteuse ! C'est toi qui est trop bête
+Enfant: Y'a des fois t'es rigolote mais la t'es méchante
+Enfant: J'en ai marre qu'on dise que je suis une menteuse c'est pas vrai !
+Enfant: Déjà à l'école puis à la maison et maintenant même toi !
+Enfant: JE SUIS PAS UNE MENTEUSE
+Hilda: Aïe, j'aurais peut-être pas dû dire ça #pensee
+Hilda: Attends, écoute
+Enfant: Non c'est trop tard je t'écoute pas
+Enfant: je te défis en duel
+Enfant: Sur le jeu Space Cake
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Enfant: Si t'arrives pas à battre mon score et bah tu vas me devoir des grosses excuses sincères et j'aurais le choix de te pardonner
+Enfant: Et je te préviens je suis super super forte à ce jeu donc tu as aucune chance
+Hilda: Et si je gagne ?
+Enfant: Pffff ça arrivera pas
+Hilda: Bon, on dirait que je n'ai pas le choix #pensee
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Commun_04_je_suis_completement
+---
+// Figma 173:2773
+Hilda: Je suis complètement zinzin
+Hilda: Mais tu sais, dans la vie, il vaut mieux être différent que d'être comme tout le monde
+Enfant: Ah ouais ? Moi on me dit tout le temps que je suis bizarre mais moi au début je m'en fichais mais maintenant ça fait un peu mal
+Hilda: Écoute-les pas, moi, s'il y a bien un truc que je regrette dans ma vie, c'est d'avoir essayé de fit in et d'être comme tout le monde
+Enfant: Fit in ? ça veut dire quoi ?
+Hilda: Fit in genre rentrer dans le moule, faire ce que les gens veulent que tu fasses et pas ce que tu veux faire
+Enfant: Aaaah comme un moule à gateau... D'ailleurs !
+Enfant: Moi je joue à un super jeu trop marrant ou il faut détruire des gateaux
+Enfant: Je sais pas si tu connais Space Cake ?
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Hilda: Oui j'y jouais quand j'étais petite
+Enfant: Ah c'est si vieux que ça ? Hahaha je savais pas =)
+Enfant: Moi je suis trop forte et j'ai fait un record imbatable
+Enfant: Essayes de me battre ! ça va être rigolo !
+Hilda: D'accord, d'accord, mais ne boude pas si je te bats
+Enfant: Pfff ça risque pas d'arriver rêve pas trop =p
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Commun_05_appelerai_pas_ca
+---
+// Figma 169:2064
+Hilda: J'appellerais pas ça être vieille, mais...
+Enfant: Aaaaaaah mais non t'es pas vieille
+Enfant: T'es plus jeune que ma maman déjà et maman dit qu'elle est jeune alors toi t'es encore plus
+Hilda: Ah, et elle a quel âge, ta maman ?
+Enfant: Euh... elle dit qu'elle a pas encore l'âge de la ménopause mais pas loin
+Enfant: Après je sais pas c'est quoi la ménopause c'est quand les mamans elles ont des bébés ? Parce que maman et papa ils m'ont eu y'a 8 ans alors..
+Hilda: T'inquiète, t'as le temps avant la ménopause, mais du coup j'imagine que ta maman a à peu près 40 ans ?
+Enfant: Oui ça doit être un truc comme ça je pense =) Mais elle est très jolie
+<<jump A2_Commun_06_et_toi_ta>>
+===
+
+title: A2_Commun_06_et_toi_ta
+---
+// Figma 169:2148
+Enfant: Et toi ta maman elle a quelle age ?
+-> Elle n'est plus là, elle est partie il y a longtemps
+    Hilda: Elle n'est plus là, elle est partie il y a longtemps
+    <<jump A2_Commun_07_oh_je_suis>>
+-> La mienne aussi était très jolie. Elle est partie quand j'avais treize ans… <<if $branche_depart != "bad">>
+    Hilda: La mienne aussi était très jolie. Elle est partie quand j'avais treize ans…
+    <<jump A2_Commun_08_mais_est_trop>>
+===
+
+title: A2_Commun_07_oh_je_suis
+---
+// Figma 186:1501
+Enfant: Oh... je suis désolée
+Enfant: Moi je sais pas trop quoi dire
+Enfant: J'aime pas voir les autres triste
+Enfant: ça me donne envie de pleurer
+Enfant: Moi quand je suis triste je joue a un jeu sur l'ordinateur avec Poupoule
+Enfant: C'est Space Cake et c'est trop rigolo tu connais ?
+Enfant: Moi ça me permet de penser à autre chose
+Enfant: Tu veux y jouer ? En plus je suis trop forte donc va falloir que tu te concentres pour battre mon score
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Hilda: Oui j'y jouais quand j'étais petite
+Hilda: Tu as sans doute raison, merci
+Enfant: Tu me dis merci pourquoi ?
+Hilda: Pourquoi je suis fleur-bleue tout d'un coup ? #pensee
+Hilda: Non, t'inquiète, rien =)
+Enfant: Ok bon moins de blabla copine et plus de jeu !
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Commun_08_mais_est_trop
+---
+// Figma 188:2125
+Enfant: Mais... c'est trop triste... Elle faisait quoi ta maman ?
+Hilda: Dans la vie ? Elle était architecte
+Hilda: C'est elle qui faisait les plans des maisons des gens
+Enfant: Wow elle a fait toutes les maisons du monde ?! Mais ta maman elle a l'air trop forte
+Hilda: Pas vraiment, mais
+Enfant: Moi aussi ma maman elle dessine beaucoup elle m'a acheté pleins de feutres et des craies grasses
+Enfant: Si tu veux je peux te prêter ma maman ? Elle a pas beaucoup de temps mais je peux toujours lui demander
+Hilda: C'est adorable, mais ne t'inquiète pas, une maman, on n'en a qu'une, alors c'est la tienne et elle n'est que pour toi !
+Hilda: Sauf si tu as des frères et sœurs
+Enfant: Non j'ai que Poupoule avec moi
+Hilda: Ah oui, et tu veux faire quoi, toi, quand tu seras plus grande ?
+Enfant: Euh... je sais pas j'aime dessiner comme ma maman mais je joue a plein de jeu sur l'ordinateur
+Enfant: Je joue tout le temps a Space Cake et je suis trop forte je pense que ça veut dire que je suis faite pour être patissière
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Hilda: Ah oui je connais, j'aimais beaucoup aussi
+Enfant: QUOI TU CONNAIS
+Enfant: Mais faut trop qu'on y joue ensemble ! On est trop pareil toi et moi
+Enfant: T'es comme ma soeur et la soeur d'Elodie elle joue toujours avec elle
+Enfant: Alors ???? =)))
+Hilda: Oui si tu veux, mais on peut pas vraiment y jouer ensemble, si ?
+Enfant: Non mais tu peux essayer de battre mon records moi je suis trop forte alors tu vas pas y arriver tout de suite
+Enfant: On joue et celle qui fait le plus gros score gagne tout le mond entier ! Ok ma super duper soeur de coeur ?
+Hilda: Ok, ma super duper nouvelle petite sœur, c'est parti !
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Commun_09_aime_troooooooop_les
+---
+// Figma 158:977
+Enfant: J'aime troooooooop les dessins animés Tous les matins y'a la famille pirate à la TV On a les casettes des Disney aussi...
+Enfant: Et les Razmoket aussi ! Ces trop rigolo les Razmoket et toi ??
+Hilda: Wow mais t'as des sacrés goûts vintage haha
+Enfant: Vinta quoi ?
+Hilda: Bah les Razmoket et la famille Pirate, c'est des vieux dessins animés maintenant. Les jeunes d'aujourd'hui, ils sont tous à fond sur, genre,
+Hilda: Les KPop Demon Hunters ou je sais pas quoi
+Enfant: T'es rigolote pour une grande tu dis que moi je regarde des trucs de vieux mais toi tu dis carrément des trucs qui existent pas
+Enfant: Je ces pas ce que ces les kpop demon hunter ça doit être trop vieux pour moi
+Hilda: Trop vieux ? C'est sorti cette année... Ou alors c'est moi qui suis vieille. #pensee
+<<jump A2_Commun_01_as_quel_age>>
+===
+
+title: A2_Commun_10_un_niveau_plus
+---
+// Figma 193:2195
+Hilda: À un niveau plus ou moins haut, mais on ment tous un peu
+Enfant: Quoi ?! Mais c'est pas vrai ! c'est pas possible
+Enfant: Toi aussi tu ments ???
+Hilda: Eh oh, toi tu ne ments jamais ?
+Enfant: Euh... bah j'ai posé la question avant d'abord
+Hilda: Donc on est toutes les deux des petites menteuses en fait
+Enfant: Oui j'avoue mais je t'ai jamais mentis
+Hilda: Moi non plus, si ça peut te rassurer
+Enfant: Aaaaah =) Et toi est-ce que tes parents ils te mentent aussi souvent ou pas ?
+Hilda: Euh... oui, ça devait certainement arriver, à l'époque
+Enfant: Pourquoi tu parles au passé ??? =(
+-> Ils ne sont plus vivants
+    Hilda: Ils ne sont plus vivants
+    <<jump A2_Commun_07_oh_je_suis>>
+-> Mes parents sont dans les étoiles maintenant
+    Hilda: Mes parents sont dans les étoiles maintenant
+    <<jump A2_Commun_11_ma_maman_est>>
+===
+
+title: A2_Commun_11_ma_maman_est
+---
+// Figma 193:2566
+Hilda: Ma maman est partie quand j'avais 13 ans et mon papa il y a très peu de temps
+Hilda: Je le voyais plus souvent depuis que j'ai quitté la maison familiale.
+Enfant: Oh... mais c'est trop triste =((
+Enfant: Et ça t'arrives de regretter ?
+Hilda: Oui souvent, mais tu es arrivée au bon moment pour me changer les idées
+Enfant: Ouiiii moi je regrette pas du tout de t'avoir rencontré
+Enfant: T'es comme une super grande soeur pour moi !
+Enfant: D'ailleurs j'ai pas envie de te voir triste alors ça te dit de jouer à un super jeu ?
+Enfant: ça s'appelle Space Cake
+Hilda: Space Cake... ça aussi c'est super vieux comme jeu, c'est sorti en 1995 je crois #pensee
+Hilda: C'était super connu à l'époque, je suis peut-être un peu rouillée mais j'y jouais aussi beaucoup quand j'étais gamine #pensee
+Hilda: Ah oui je connais, j'aimais beaucoup y jouer avant
+Enfant: QUOI TU CONNAIS
+Enfant: Trop cooool ! =)))
+Enfant: Par contre je te préviens je suis super duper forte donc prépare toi à perdre =p
+Hilda: C'est ce qu'on va voir ! =)
+// (Le jeu peut maintenant être ouvert sur le bureau)
+<<jeu_ouvrable_sur_bureau>>
+<<jump Mini_jeu_2>>
+===
+
+title: A2_Commun_12_ca_te_dis
+---
+// Figma 190:3235
+Hilda: Ça te dit qu'à l'occasion on dessine ensemble toutes les deux ?
+Enfant: C'EST VRAI ?? OUIIIIIIIII TROP BIEN
+Enfant: Mais je vais bientot devoir aller dormir papa doit pas savoir que je suis sur l'ordinateur après 18h
+Enfant: Mais la prochaine fois promis hein ?
+Hilda: Promis =)
+Enfant: Non promis jure crache ?
+Hilda: Haha, bon oui promis jure crache sur l'infini de l'univers
+// Un nouveau dessin apparait, c'est une petite fille avec une petite poule en peluche qui joue sur une grosse machine à l'écran cubique
+<<affiche_dessin dessin_fillette_minitel>>
+Enfant: Regarde je me suis dessiné tu en penses quoi ?
+Hilda: C'est quoi le gros cube devant toi ?
+Enfant: Bah... Tu connais pas le Minitel ? C'est celui de mon papy
+Hilda: Le Minitel ? Y en a encore qui fonctionnent de nos jours ? #pensee
+Hilda: Son papy est encore à l'aaaaancienne mdr #pensee
+Enfant: y'a moins de jeu que sur celui de papa mais c'est rigolo ça m'occupe quand papy et mamie me garde
+Enfant: Mais papy il dit toujours que lordi est casse quand il veut plus que je joue
+-> Je ne devrais pas te dire ça, mais on ment tous un peu, les adultes
+    Hilda: Je ne devrais pas te dire ça, mais on ment tous un peu, les adultes
+    <<jump A2_Commun_10_un_niveau_plus>>
+-> C'est la première fois depuis longtemps que quelqu'un me dit un truc comme ça
+    Hilda: C'est la première fois depuis longtemps que quelqu'un me dit un truc comme ça
+    <<jump A2_Commun_13_ah_bon_mais>>
+===
+
+title: A2_Commun_13_ah_bon_mais
+---
+// Figma 195:3128
+Enfant: ah bon ?? mais pourquoi ? ta famille elle te dit pas de truc gentil ?
+Enfant: moi ma maman elle me dit tout le temps que je suis son plus beau dessin
+Enfant: elle est trop jolie ma maman et la tienne elle te disait quoi ?
+-> La mienne aussi était très jolie. Elle est partie quand j'avais treize ans… <<if $branche_depart != "bad">>
+    Hilda: La mienne aussi était très jolie. Elle est partie quand j'avais treize ans…
+    <<jump A2_Commun_08_mais_est_trop>>
+===
+
+title: Mini_jeu_2
+---
+//<<lance_mini_jeu_2>>
+<<stop>>
+===
